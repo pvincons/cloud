@@ -932,14 +932,14 @@
                 }
 
                 if (isHealthy) {
-                    badge.innerHTML = `<span class="status-dot status-online"></span> database/bim-vdc (Online)`;
+                    badge.innerHTML = `<span class="status-dot status-online"></span> Storage (Online)`;
                     badge.className = "text-[10px] px-2.5 py-1 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5 font-medium";
                 } else {
-                    badge.innerHTML = `<span class="status-dot status-unknown"></span> database/bim-vdc (Unknown)`;
+                    badge.innerHTML = `<span class="status-dot status-unknown"></span> Storage (Unknown)`;
                     badge.className = "text-[10px] px-2.5 py-1 rounded-full bg-amber-950/80 text-amber-300 border border-amber-500/30 flex items-center gap-1.5 font-medium";
                 }
             } catch (e) {
-                badge.innerHTML = `<span class="status-dot status-offline"></span> database/bim-vdc (Offline)`;
+                badge.innerHTML = `<span class="status-dot status-offline"></span> Storage (Offline)`;
                 badge.className = "text-[10px] px-2.5 py-1 rounded-full bg-rose-950/80 text-rose-300 border border-rose-500/30 flex items-center gap-1.5 font-medium";
             }
         }
