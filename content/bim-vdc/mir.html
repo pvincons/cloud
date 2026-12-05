@@ -119,12 +119,46 @@
             </div>
 
             <div class="top-actions">
-                <button class="btn btn-outline" onclick="navBottomAction('profile', this)" title="Thông tin tài khoản">
-                    <svg class="svg-icon-sm" viewBox="0 0 24 24">
-                        <path
-                            d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-                    </svg> Tài khoản
-                </button>
+                <div class="mir-account-menu-wrap">
+                    <button class="btn btn-outline mir-account-trigger" type="button"
+                        onclick="navBottomAction('profile', this)" title="Thông tin tài khoản"
+                        aria-controls="mirAccountMenu" aria-haspopup="true" aria-expanded="false">
+                        <svg class="svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg> Tài khoản
+                    </button>
+                    <div id="mirAccountMenu" class="mir-account-menu hidden" role="menu"
+                        aria-label="Tùy chọn tài khoản">
+                        <div class="mir-account-menu-user">
+                            <div id="mirAccountAvatar" class="mir-account-avatar">PV</div>
+                            <div class="mir-account-name">
+                                <strong id="mirAccountName">PV INCONS</strong>
+                                <span id="mirAccountEmail">pvincons.cloud</span>
+                            </div>
+                        </div>
+                        <button class="mir-account-menu-item" type="button" role="menuitem"
+                            onclick="toggleAccountMenu(false); closeAllModals(); toggleAccountModal(true);">
+                            <i class="fa-solid fa-user-gear" aria-hidden="true"></i>
+                            <span>Quản lý tài khoản</span>
+                        </button>
+                        <button class="mir-account-menu-item" type="button" role="menuitem"
+                            onclick="toggleAccountMenu(false); closeAllModals(); toggleMirPasswordModal(true);">
+                            <i class="fa-solid fa-key" aria-hidden="true"></i>
+                            <span>Đổi mật khẩu</span>
+                        </button>
+                        <button class="mir-account-menu-item" type="button" role="menuitem"
+                            onclick="toggleAccountMenu(false); toggleTheme();">
+                            <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+                            <span>Chuyển giao diện</span>
+                        </button>
+                        <button class="mir-account-menu-item signout" type="button" role="menuitem"
+                            onclick="toggleAccountMenu(false); handleLogout();">
+                            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+                            <span>Đăng xuất</span>
+                        </button>
+                    </div>
+                </div>
 
                 <button class="btn btn-outline" data-chat-trigger onclick="navBottomAction('chat', this)"
                     title="Chat nhóm online">
@@ -391,38 +425,59 @@
     <!-- BOTTOM NAVIGATION BAR -->
     <nav class="bottom-nav">
         <a href="index.html" class="bottom-nav-item">
-            <svg viewBox="0 0 24 24">
-                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m3 10.5 9-7.5 9 7.5M5.5 9v11h13V9M9 20v-6h6v6" />
             </svg>
             <span>Trang chủ</span>
         </a>
         <button class="bottom-nav-item" data-nav="tree" onclick="navBottomAction('tree', this)">
-            <svg viewBox="0 0 24 24">
-                <path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z" />
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <path d="M3.5 9h17" />
             </svg>
             <span>Thư mục</span>
         </button>
         <button class="bottom-nav-item" data-nav="upload" onclick="navBottomAction('upload', this)">
-            <svg viewBox="0 0 24 24">
-                <path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z" />
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 15V3m-4 4 4-4 4 4" />
+                <path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" />
             </svg>
             <span>Tải lên</span>
         </button>
         <button class="bottom-nav-item" data-chat-trigger onclick="navBottomAction('chat', this)">
-            <svg viewBox="0 0 24 24">
-                <path
-                    d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z" />
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8 8 0 0 1-3.5-.8L4 20l1.2-3.3A7.5 7.5 0 1 1 20 11.5Z" />
             </svg>
             <span>Chat</span>
         </button>
         <button class="bottom-nav-item" data-nav="profile" onclick="navBottomAction('profile', this)">
-            <svg viewBox="0 0 24 24">
-                <path
-                    d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M5 21a7 7 0 0 1 14 0" />
             </svg>
             <span>Tài khoản</span>
         </button>
     </nav>
+
+    <div id="mirPasswordModal" class="mir-password-modal" role="dialog" aria-modal="true"
+        aria-labelledby="mirPasswordTitle" onclick="if (event.target === this) toggleMirPasswordModal(false)">
+        <form id="mirPasswordForm" class="mir-password-dialog" onsubmit="submitMirPasswordChange(event)">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                <h2 id="mirPasswordTitle">Đổi mật khẩu</h2>
+                <button type="button" class="mir-password-close" onclick="toggleMirPasswordModal(false)"
+                    aria-label="Đóng hộp thoại"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <label for="mirNewPassword">Mật khẩu mới</label>
+            <input id="mirNewPassword" type="password" autocomplete="new-password" required>
+            <label for="mirConfirmPassword">Xác nhận mật khẩu mới</label>
+            <input id="mirConfirmPassword" type="password" autocomplete="new-password" required>
+            <p id="mirPasswordMessage" role="status" style="display:none; margin-top:10px; color:#ef7373; font-size:0.7rem;"></p>
+            <div class="mir-password-actions">
+                <button type="button" onclick="toggleMirPasswordModal(false)">Hủy</button>
+                <button id="mirPasswordSubmit" type="submit">Cập nhật</button>
+            </div>
+        </form>
+    </div>
 
     <!-- MODAL ISSUES LIST -->
     <div class="modal" id="issuesModal">
