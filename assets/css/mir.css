@@ -290,6 +290,14 @@ body {
     font-weight: 600;
 }
 
+.icon-file {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    color: #b8c0cc;
+}
+
 .node-title {
     display: flex;
     align-items: center;
@@ -479,7 +487,7 @@ body {
 .stat-card {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
-    border-radius: 8px;
+    border-radius: 0;
     padding: 8px 10px;
 }
 
@@ -518,7 +526,7 @@ body {
     overflow: hidden;
     background: var(--bg-card);
     border: 1px solid var(--border-color);
-    border-radius: 8px;
+    border-radius: 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -760,7 +768,7 @@ body {
 .naming-rule-card {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
-    border-radius: 8px;
+    border-radius: 0;
     padding: 10px 12px;
     flex-shrink: 0;
     transition: all 0.25s ease-in-out;
@@ -813,6 +821,7 @@ body {
 
 .naming-rule-card.collapsed {
     padding: 6px 12px;
+    border-radius: 0;
 }
 
 .field-chip {
@@ -841,7 +850,7 @@ body {
 .table-container {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
-    border-radius: 8px;
+    border-radius: 0;
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -875,6 +884,193 @@ body {
     display: flex;
     align-items: center;
     gap: 6px;
+}
+
+.mir-account-menu-wrap {
+    position: relative;
+}
+
+.mir-account-menu {
+    position: absolute;
+    z-index: 130;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 220px;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-card);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.mir-account-menu.hidden {
+    display: none;
+}
+
+.mir-account-menu-user {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px;
+    margin-bottom: 5px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.mir-account-avatar {
+    display: flex;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    background: #30343b;
+    color: #f1f5f9;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.mir-account-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mir-account-name {
+    min-width: 0;
+}
+
+.mir-account-name strong,
+.mir-account-name span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mir-account-name strong {
+    color: var(--text-heading);
+    font-size: 0.7rem;
+}
+
+.mir-account-name span {
+    margin-top: 2px;
+    color: var(--text-muted);
+    font-size: 0.6rem;
+}
+
+.mir-account-menu-item {
+    display: flex;
+    width: 100%;
+    min-height: 36px;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 9px;
+    border: 0;
+    background: transparent;
+    color: var(--text-main);
+    font-size: 0.68rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.mir-account-menu-item i {
+    width: 15px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.mir-account-menu-item:hover {
+    background: var(--bg-hover);
+    color: var(--text-heading);
+}
+
+.mir-account-menu-item.signout {
+    color: #ef7373;
+}
+
+.mir-account-menu-item.signout i {
+    color: inherit;
+}
+
+.mir-password-modal {
+    position: fixed;
+    z-index: 140;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(2, 6, 12, 0.76);
+}
+
+.mir-password-modal.active {
+    display: flex;
+}
+
+.mir-password-dialog {
+    width: min(420px, 100%);
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+}
+
+.mir-password-dialog h2 {
+    color: var(--text-heading);
+    font-size: 0.95rem;
+}
+
+.mir-password-close {
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.mir-password-close:hover {
+    color: var(--text-heading);
+}
+
+.mir-password-dialog label {
+    display: block;
+    margin: 14px 0 5px;
+    color: var(--text-main);
+    font-size: 0.7rem;
+}
+
+.mir-password-dialog input {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    color: var(--text-heading);
+    font-size: 0.75rem;
+}
+
+.mir-password-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.mir-password-actions button {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    color: var(--text-heading);
+    font-size: 0.7rem;
+    cursor: pointer;
+}
+
+.mir-password-actions button[type="submit"] {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
 }
 
 .toolbar-right-group {
@@ -1249,7 +1445,12 @@ body {
 .bottom-nav-item svg {
     width: 22px;
     height: 22px;
-    fill: currentColor;
+    flex: 0 0 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .bottom-nav-item:hover,
@@ -1626,6 +1827,14 @@ body {
 
     .bottom-nav {
         display: flex;
+    }
+
+    .mir-account-menu {
+        position: fixed;
+        top: auto;
+        right: 8px;
+        bottom: 64px;
+        width: min(260px, calc(100vw - 16px));
     }
 }
 
